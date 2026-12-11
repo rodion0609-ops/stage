@@ -221,13 +221,13 @@ window.DATA = {events: [["10:30", "12:30", "\u0422\u0430\u043d\u0446\u044b", "\u
   });
   setTheme(cur);
   function nextPhoto(dir) { cur = (cur + (dir || 1) + photos.length) % photos.length; setTheme(cur); burst(); }
-  var auto = setInterval(function () { nextPhoto(1); }, 9000);
+  var auto = setInterval(function () { nextPhoto(1); }, 5000);
   var sx = null;
   document.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
   document.addEventListener("touchend", function (e) {
     if (sx === null) return;
     var dx = e.changedTouches[0].clientX - sx; sx = null;
-    clearInterval(auto); auto = setInterval(function () { nextPhoto(1); }, 9000);
+    clearInterval(auto); auto = setInterval(function () { nextPhoto(1); }, 5000);
     nextPhoto(dx > 40 ? -1 : 1);
   });
   document.addEventListener("click", function (e) { if (!("ontouchstart" in window)) { clearInterval(auto); nextPhoto(1); } });
